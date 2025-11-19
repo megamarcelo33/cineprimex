@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CinePrimeX</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+body { margin:0; font-family:Arial; background:#0b0b0b; color:#fff; }
+header { padding:20px; text-align:center; background:#111; font-size:26px; font-weight:bold; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:15px; padding:20px; }
+.item { cursor:pointer; background:#181818; padding:10px; border-radius:10px; transition:0.3s; }
+.item:hover { transform:scale(1.05); }
+.item img { width:100%; border-radius:8px; }
+#player { display:none; padding:20px; text-align:center; }
+iframe { width:90%; height:400px; border:none; border-radius:10px; }
+#ad-popup { display:none; position:fixed; bottom:20px; right:20px; width:320px;
+background:#000000dd; padding:10px; border-radius:12px; z-index:9999; }
+#ad-popup button { background:#fff; border:none; padding:5px 10px; cursor:pointer;
+border-radius:5px; float:right; }
+</style>
+</head>
+<body>
+<header><img src="assets/logo.png" style="height:60px;"></header>
+
+<h2 style="padding-left:20px;">Filmes</h2>
+<div class="grid">
+<div class="item" onclick="abrir('https://www.youtube.com/embed/ZSzeFFsKEt4'); showAd();">
+<img src="https://image.tmdb.org/t/p/w300/2lUYbD2C3XSuwqMUbDVDQuz9mqz.jpg"><p>Aquaman</p></div>
+<div class="item" onclick="abrir('https://www.youtube.com/embed/t433PEQGErc'); showAd();">
+<img src="https://image.tmdb.org/t/p/w300/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"><p>Coringa</p></div>
+<div class="item" onclick="abrir('https://www.youtube.com/embed/6ZfuNTqbHE8'); showAd();">
+<img src="https://image.tmdb.org/t/p/w300/cezWGskPY5x7GaglTTRN4Fugfb8.jpg"><p>Vingadores</p></div>
+</div>
+
+<h2 style="padding-left:20px;">Séries</h2>
+<div class="grid">
+<div class="item" onclick="abrir('https://www.youtube.com/embed/TrWdv8ID7hA'); showAd();">
+<img src="https://image.tmdb.org/t/p/w300/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg"><p>The Boys</p></div>
+<div class="item" onclick="abrir('https://www.youtube.com/embed/yjRHZEUamCc'); showAd();">
+<img src="https://image.tmdb.org/t/p/w300/roYyPiQDQKmIKUEhO.jpg"><p>Deadpool</p></div>
+</div>
+
+<div id="player"><iframe id="video" src=""></iframe></div>
+
+<div id="ad-popup">
+<button onclick="document.getElementById('ad-popup').style.display='none'">X</button>
+<p>Anúncio rápido!</p>
+</div>
+
+<script>
+function abrir(src){
+document.getElementById("player").style.display="block";
+document.getElementById("video").src = src;
+}
+function showAd(){
+var ad = document.getElementById("ad-popup");
+ad.style.display="block";
+setTimeout(()=> ad.style.display="none", 3500);
+}
+</script>
+
+</body></html>
